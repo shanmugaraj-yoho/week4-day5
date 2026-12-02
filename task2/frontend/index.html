@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Support Chat & Email Drafter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header & File Upload -->
+    <header>
+      <h1>AI Support Chat</h1>
+      <div class="upload-box">
+        <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.log" />
+        <button id="uploadBtn" type="button">Upload Document</button>
+      </div>
+    </header>
+
+    <!-- Friendly Error & Success Banners -->
+    <div id="errorBanner" class="banner error"></div>
+    <div id="successBanner" class="banner success"></div>
+
+    <!-- Chat Message List -->
+    <div id="chatList" class="chat-list">
+      <div class="msg assistant">Hello! Upload a reference document or ask me a question to get started.</div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingBar" class="loading">
+      <div class="spinner"></div>
+      <span id="loadingText">Processing...</span>
+    </div>
+
+    <!-- Message Box -->
+    <form id="chatForm" class="input-bar">
+      <input type="text" id="messageInput" placeholder="Type your message here..." required />
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+
+    <!-- Draft Email Section -->
+    <div class="draft-section">
+      <div class="draft-controls">
+        <label for="toneSelect"><strong>Email Tone:</strong></label>
+        <select id="toneSelect">
+          <option value="formal">Formal</option>
+          <option value="friendly">Friendly</option>
+        </select>
+        <button type="button" class="secondary" id="draftBtn">Draft email</button>
+      </div>
+      <textarea id="emailDraftArea" placeholder="Click 'Draft email' after chatting to generate a summary email draft here..."></textarea>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
